@@ -12,10 +12,3 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
-
-# send the bare domain to www
-[[redirects]]
-  from = "https://georgezakkak.com/*"
-  to = "https://www.georgezakkak.com/:splat"
-  status = 301
-  force = true
