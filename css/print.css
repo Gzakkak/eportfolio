@@ -1,0 +1,16 @@
+@page{margin:14mm}
+*{animation:none!important;transition:none!important;box-shadow:none!important}
+.js .rv{opacity:1!important;transform:none!important}
+.nav,.progress,.totop,#pm,.skip,.lcplay,.menu,.cta,.hero .threads,.thread-labels,.flow{display:none!important}
+body{font-size:11pt;background:#fff;color:#000}
+.hero,.impact,.contact{background:#fff!important;color:#000!important}
+.hero *,.impact *,.contact *{color:#000!important}
+.hero-in{min-height:0;padding-top:0}
+.band{padding:18pt 0}
+.flag,.fcard,.panel,.degree,.jdetail,.kpi,.lcpanel{break-inside:avoid}
+.archive>*{display:block!important}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt}
+.impact{--card:#fff;--line:#ccc;--muted:#444;--ink:#000}
+.impact .panel,.impact .kpi{background:#fff!important}
+.kv,.cyc-row b,.howstrip li b{color:#000!important}
+.cl img.iu{filter:none}

@@ -1,0 +1,19 @@
+/* Photos: career journey role photos + About candid */
+.jd.has-photo{display:grid;grid-template-columns:minmax(0,1fr) 230px;column-gap:32px;align-items:start}
+.jd.has-photo>*{grid-column:1}
+.jd.has-photo>.jd-photo{grid-column:2;grid-row:1 / span 5;margin:0}
+.jd-photo img,.about-photo img{display:block;width:100%;height:auto;border-radius:14px;object-fit:cover;box-shadow:0 10px 30px rgba(10,20,40,.18)}
+.jd-photo img{aspect-ratio:4/5}
+.jd-photo figcaption,.about-photo figcaption{margin-top:8px;font-size:.82rem;line-height:1.4;opacity:.72}
+.about-photo{margin:24px 0 0;max-width:320px}
+.about-photo img{aspect-ratio:4/5}
+@media (max-width:760px){
+ .jd.has-photo{display:flex;flex-direction:column}
+ .jd.has-photo>*{order:3}
+ .jd.has-photo>.jd-head{order:1}
+ .jd.has-photo>.jd-photo{order:2;margin:16px 0 8px}
+ .jd-photo img{aspect-ratio:auto;max-height:340px}
+ .about-photo{max-width:none}
+ .about-photo img{aspect-ratio:auto;max-height:420px}
+}
+@media print{.jd-photo,.about-photo{display:none}}
