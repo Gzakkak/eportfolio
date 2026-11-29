@@ -139,7 +139,7 @@ const jDraw = k => { jI = k; const x = X[k];
    <p class="jd-sum">${esc(x.summary)}</p>
    <ul class="ticks">${x.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
    <div class="jd-foot"><div><span class="jd-l">Skills developed</span><div class="tags">${x.skills.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
-   ${projs.length ? `<div><span class="jd-l">Related work</span><div class="jd-links">${projs.map(p => `<button type="button" class="lnk" data-open="${p.id}">${esc(p.t)} →</button>`).join('')}</div></div>` : x.link ? `<div><span class="jd-l">Related</span><div class="jd-links"><a class="lnk" href="${x.link}">The lending lifecycle I work across →</a></div></div>` : ''}</div>
+   ${projs.length ? `<div><span class="jd-l">Related work</span><div class="jd-links">${projs.map(p => `<button type="button" class="lnk" data-open="${p.id}">${esc(p.t)} →</button>`).join('')}</div></div>` : x.link ? `<div><span class="jd-l">Related</span><div class="jd-links"><a class="lnk" href="${x.link}">More on my Axos work →</a></div></div>` : ''}</div>
   </div>`; };
 jDraw(jI);
 $('#jrail').addEventListener('click', e => { const b = e.target.closest('.jn'); if (b) { jDraw(+b.dataset.k); $('#jhint').classList.add('used'); } });

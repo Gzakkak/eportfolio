@@ -17,3 +17,10 @@
  .about-photo img{aspect-ratio:auto;max-height:420px}
 }
 @media print{.jd-photo,.about-photo{display:none}}
+
+/* journey photos a little bigger; Axos photo zoomed in on George */
+.jd.has-photo{grid-template-columns:minmax(0,1fr) 290px}
+.jd-photo{overflow:hidden;border-radius:14px;box-shadow:0 10px 30px rgba(10,20,40,.18)}
+.jd-photo img{box-shadow:none}
+.jd-photo img[src$="axos.jpg"]{transform:scale(1.5);transform-origin:18% 74%}
+@media (max-width:760px){.jd-photo img{max-height:420px}.jd-photo img[src$="axos.jpg"]{transform:scale(1.4)}}
