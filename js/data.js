@@ -10,7 +10,7 @@ window.LOGOS = {
   'Amazon': ['img/logo-amazon.png', 'img/logo-amazon-dk.png'],
   'Wells Fargo': ['img/logo-wellsfargo.svg', null],
   'Indiana University': ['img/logo-iu.svg', null],
-  'San Diego State University': ['img/logo-sdsu.png', 'img/logo-sdsu-dk.png'],
+  'San Diego State University': ['img/logo-sdsu-v2.png', 'img/logo-sdsu-v2-dk.png'],
   'M.O.E.': ['img/logo-moe.png', 'img/logo-moe-dk.png']
 };
 
