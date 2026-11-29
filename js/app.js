@@ -213,6 +213,32 @@ const fjUpdate = () => { fjTick = false; let cur = 0;
   $$('[data-fj]').forEach(a => { const on = a.dataset.fj === FJ[cur][0]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   $('#fjLbl').textContent = FJ[cur][1]; $('#fjPrev').disabled = cur === 0; $('#fjNext').disabled = cur === FJ.length - 1; };
 addEventListener('scroll', () => { if (!fjTick) { fjTick = true; requestAnimationFrame(fjUpdate); } }, { passive: true }); fjUpdate();
+/* mobile: side button that fans out a half circle of sections */
+(() => {
+  const n = FJ.length, rm = 136, ymax = 124;
+  document.body.insertAdjacentHTML('beforeend', `<div class="fj-fan" id="fjFan">
+    <div class="fj-arc" aria-hidden="true"></div>
+    <ul id="fjFanList" role="menu" aria-label="Jump to section">${FJ.map(([id, l], i) => {
+      const y = -ymax + i * (2 * ymax / (n - 1)), x = -Math.sqrt(rm * rm - y * y);
+      return `<li role="none" style="--x:${x.toFixed(1)}px;--y:${y.toFixed(1)}px;--d:${i * 18}ms"><a role="menuitem" href="#${id}" data-fan="${id}">${l}</a></li>`; }).join('')}</ul>
+    <button type="button" class="fj-fab" id="fjFab" aria-expanded="false" aria-controls="fjFanList" aria-label="Jump to section">
+      <svg class="i-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button></div>`);
+  const fan = $('#fjFan'), fab = $('#fjFab');
+  const set = o => { fan.classList.toggle('open', o); fab.setAttribute('aria-expanded', o); };
+  fab.addEventListener('click', () => set(!fan.classList.contains('open')));
+  $$('#fjFanList a').forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); set(false); fjGo(i); }));
+  document.addEventListener('click', e => { if (!fan.contains(e.target)) set(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && fan.classList.contains('open')) { set(false); fab.focus(); } });
+  const sync = () => { fan.classList.toggle('show', scrollY > 500);
+    $$('#fjFanList a').forEach(a => a.classList.toggle('on', a.dataset.fan === FJ[fjI][0])); };
+  addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
+})();
+/* mobile: show three skill groups, the rest behind a button */
+(() => { const sx = $('#sxGroups'); if (!sx) return; const n = sx.querySelectorAll('.sxg').length - 3; if (n <= 0) return;
+  sx.insertAdjacentHTML('afterend', `<button type="button" class="sx-more" id="sxMore" aria-expanded="false" aria-controls="sxGroups">Show all skills <span>(${n} more)</span></button>`);
+  $('#sxMore').addEventListener('click', e => { const o = sx.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o);
+    e.currentTarget.innerHTML = o ? 'Show fewer skills' : `Show all skills <span>(${n} more)</span>`; if (!o) sx.scrollIntoView({ block: 'start' }); }); })();
 const fjPrevGo = () => { const el = fjEls[fjI]; const into = el && el.getBoundingClientRect().top < -120; fjGo(into ? fjI : Math.max(0, fjI - 1)); };
 const fjNextGo = () => fjGo(Math.min(FJ.length - 1, fjI + 1));
 $('#fjPrev').addEventListener('click', fjPrevGo);
