@@ -786,3 +786,7 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 /* keep a clear column for the thread labels so the portrait never covers them */
 .hero-pic .portrait{max-width:calc(100% - 132px)}
 @media (max-width:460px){.hero-pic .portrait{max-width:calc(100% - 104px)}}
+
+/* Safari: size the Axos photo from the image itself, not from a % height inside an aspect-ratio grid item */
+.now-copy>.now-photo{aspect-ratio:auto;height:auto}
+.now-copy>.now-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:28% 62%}
