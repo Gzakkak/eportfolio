@@ -776,3 +776,8 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 @media (min-width:1440px){:root{--maxw:1320px}}
 @media (min-width:1800px){:root{--maxw:1520px}body{font-size:18px}}
 @media (min-width:2300px){:root{--maxw:1800px}html{font-size:112%}body{font-size:20px}.hero h1{font-size:112px}.tagline{font-size:32px;max-width:680px}.intro{font-size:21px;max-width:660px}.portrait{width:min(480px,78%)}}
+
+/* hero threads are redrawn by script to meet the portrait; dash length is normalised to the path */
+.thr path{stroke-dasharray:1;stroke-dashoffset:1}
+.threads{overflow:visible}
+@media (prefers-reduced-motion:reduce){.thr path{stroke-dashoffset:0}}
