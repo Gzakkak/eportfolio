@@ -801,3 +801,7 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 @media(max-width:760px){.logostrip .lsi img{height:26px}.logostrip .lsi.sq img{height:36px}}
 @media(max-width:560px){.logostrip .lsi img{height:20px}.logostrip .lsi.sq img{height:30px}}
 .logostrip img[src*="sdsu"]{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}
+
+/* education logos: soft white outline in dark mode so the dark/red marks stand out (matches the logo strip) */
+:root[data-theme=dark] .dlogo img,:root[data-theme=dark] img.dlogo{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dlogo img,:root:not([data-theme=light]) img.dlogo{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}}
