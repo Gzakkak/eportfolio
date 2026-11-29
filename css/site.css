@@ -805,3 +805,21 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 /* education logos: soft white outline in dark mode so the dark/red marks stand out (matches the logo strip) */
 :root[data-theme=dark] .dlogo img,:root[data-theme=dark] img.dlogo{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dlogo img,:root:not([data-theme=light]) img.dlogo{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}}
+
+/* certifications: official badge art + issuer-colored top edge */
+.certs{gap:18px}
+.certs li{--cc:#ff9900;--ct:light-dark(#8a4b00,#ffc266);--cb:light-dark(#fff4e0,rgba(255,153,0,.14));
+ display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:16px;padding:16px 18px;
+ background:light-dark(#fff,rgba(255,255,255,.03));transition:transform .25s,box-shadow .25s}
+.certs li.c-ss{--cc:#1e9c46;--ct:light-dark(#15692f,#7fd89a);--cb:light-dark(#e7f6ec,rgba(30,156,70,.16))}
+.certs li:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(10,20,40,.14)}
+.cert-badge{flex:0 0 auto;width:76px;height:auto;filter:drop-shadow(0 4px 8px rgba(10,20,40,.18));transition:transform .3s}
+.cert-badge.round{width:72px}
+.certs li:hover .cert-badge{transform:scale(1.06) rotate(-2deg)}
+.cert-tx{min-width:0}
+.certs .cert-tx b{font:600 15.5px/1.3 var(--f-d)}
+.certs .cert-tx>span{display:block;margin-top:3px;font-size:13.5px}
+.cert-tag{display:inline-block;margin-top:7px;font-style:normal;font-size:12px;font-weight:600;color:var(--ct);background:var(--cb);padding:2px 9px;border-radius:999px}
+.cert-v{display:block;width:fit-content;margin-top:7px;font-size:13px;font-weight:600;color:var(--link);text-decoration:none}
+.cert-v:hover{text-decoration:underline}
+@media (max-width:1000px) and (min-width:761px){.certs{grid-template-columns:1fr 1fr}}
