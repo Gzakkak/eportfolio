@@ -218,20 +218,25 @@ addEventListener('scroll', () => { if (!fjTick) { fjTick = true; requestAnimatio
   const n = FJ.length, rm = 136, ymax = 124;
   document.body.insertAdjacentHTML('beforeend', `<div class="fj-fan" id="fjFan">
     <div class="fj-arc" aria-hidden="true"></div>
+    <svg class="fj-rays" width="1" height="1" aria-hidden="true">${FJ.map((f, i) => { const y = -ymax + i * (2 * ymax / (n - 1)), x = -Math.sqrt(rm * rm - y * y), L = Math.hypot(x, y), sx = x / L * 30, sy = y / L * 30; return `<line x1="${sx.toFixed(1)}" y1="${sy.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="--d:${i * 18}ms"/>`; }).join('')}</svg>
     <ul id="fjFanList" role="menu" aria-label="Jump to section">${FJ.map(([id, l], i) => {
       const y = -ymax + i * (2 * ymax / (n - 1)), x = -Math.sqrt(rm * rm - y * y);
       return `<li role="none" style="--x:${x.toFixed(1)}px;--y:${y.toFixed(1)}px;--d:${i * 18}ms"><a role="menuitem" href="#${id}" data-fan="${id}">${l}</a></li>`; }).join('')}</ul>
     <button type="button" class="fj-fab" id="fjFab" aria-expanded="false" aria-controls="fjFanList" aria-label="Jump to section">
       <svg class="i-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><svg class="i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button></div>`);
-  const fan = $('#fjFan'), fab = $('#fjFab');
+    </button>
+    <svg class="fj-prog" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle class="trk" cx="29" cy="29" r="27"/><circle class="bar" id="fjProg" cx="29" cy="29" r="27" pathLength="100"/></svg></div>`);
+  const fan = $('#fjFan'), fab = $('#fjFab'), prog = $('#fjProg'), rays = $$('#fjFan .fj-rays line');
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (_) {} };
   const set = o => { fan.classList.toggle('open', o); fab.setAttribute('aria-expanded', o); };
-  fab.addEventListener('click', () => set(!fan.classList.contains('open')));
-  $$('#fjFanList a').forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); set(false); fjGo(i); }));
+  fab.addEventListener('click', () => { const o = !fan.classList.contains('open'); set(o); if (o) buzz(8); });
+  $$('#fjFanList a').forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); buzz(12); a.classList.add('tap');
+    setTimeout(() => { a.classList.remove('tap'); set(false); fjGo(i); }, reduce ? 0 : 190); }));
   document.addEventListener('click', e => { if (!fan.contains(e.target)) set(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && fan.classList.contains('open')) { set(false); fab.focus(); } });
   const sync = () => { fan.classList.toggle('show', scrollY > 500);
-    $$('#fjFanList a').forEach(a => a.classList.toggle('on', a.dataset.fan === FJ[fjI][0])); };
+    $$('#fjFanList a').forEach((a, i) => { const on = a.dataset.fan === FJ[fjI][0]; a.classList.toggle('on', on); rays[i] && rays[i].classList.toggle('on', on); });
+    const max = document.documentElement.scrollHeight - innerHeight; prog.style.strokeDashoffset = 100 - Math.min(100, Math.max(0, max > 0 ? scrollY / max * 100 : 0)); };
   addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true }); sync();
 })();
 /* mobile: show three skill groups, the rest behind a button */
