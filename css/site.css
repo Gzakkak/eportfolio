@@ -782,3 +782,7 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 .threads{overflow:visible}
 @media (prefers-reduced-motion:reduce){.thr path{stroke-dashoffset:0}}
 .merge{display:none}
+
+/* keep a clear column for the thread labels so the portrait never covers them */
+.hero-pic .portrait{max-width:calc(100% - 132px)}
+@media (max-width:460px){.hero-pic .portrait{max-width:calc(100% - 104px)}}
