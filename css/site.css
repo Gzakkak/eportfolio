@@ -770,3 +770,9 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 .lsrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;align-items:center;gap:0 16px}
 .lsi{display:flex;justify-content:center}
 @media (max-width:560px){.lsrow{gap:0 10px}.lsi img{height:18px}.lsi.sq img{height:26px}}
+
+/* wide screens: side padding sits outside the content width, and the content grows with the window */
+.wrap{max-width:calc(var(--maxw) + 2 * max(5vw,20px))}
+@media (min-width:1440px){:root{--maxw:1320px}}
+@media (min-width:1800px){:root{--maxw:1520px}body{font-size:18px}}
+@media (min-width:2300px){:root{--maxw:1800px}html{font-size:112%}body{font-size:20px}.hero h1{font-size:112px}.tagline{font-size:32px;max-width:680px}.intro{font-size:21px;max-width:660px}.portrait{width:min(480px,78%)}}
