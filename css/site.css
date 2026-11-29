@@ -765,3 +765,8 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 .now-copy>.now-photo{aspect-ratio:3/4}
 .now-copy>.now-photo img{object-position:28% 62%}
 @media (max-width:860px){.now-copy{grid-template-columns:1fr}.now-copy>.now-photo{grid-column:1;grid-row:auto;margin-top:24px;max-width:420px}}
+
+/* logo strip: five equal columns spread across the full width */
+.lsrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;align-items:center;gap:0 16px}
+.lsi{display:flex;justify-content:center}
+@media (max-width:560px){.lsrow{gap:0 10px}.lsi img{height:18px}.lsi.sq img{height:26px}}
