@@ -33,6 +33,7 @@ $('#kpis').addEventListener('click', e => { const b = e.target.closest('.kpi'); 
 $('#trendSlot').innerHTML = G.trend();
 
 /* ---------- Axos: role list + lending lifecycle ---------- */
+if ($('#lc')) {
 const LC = window.LIFECYCLE; let lcI = 0, lcTimer = null, lcPaused = reduce, lcInView = false;
 const lcDraw = i => { lcI = i;
   $('#lcTrack').innerHTML = LC.map((s, k) => `<button type="button" class="lcs${k < i ? ' done' : ''}" role="tab" id="lct${k}" aria-selected="${k === i}" aria-controls="lcPanel" tabindex="${k === i ? 0 : -1}" data-k="${k}"><i>${k + 1}</i><span>${esc(s.t)}</span></button>`).join('') +
@@ -51,6 +52,7 @@ $('#lcPlay').addEventListener('click', () => lcSetPaused(!lcPaused));
 ['mouseenter', 'focusin'].forEach(ev => $('#lc').addEventListener(ev, () => { clearInterval(lcTimer); lcTimer = null; }));
 ['mouseleave', 'focusout'].forEach(ev => $('#lc').addEventListener(ev, e => { if (!$('#lc').contains(e.relatedTarget)) lcSchedule(); }));
 if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { lcInView = e.isIntersecting; lcSchedule(); }), { threshold: .35 }).observe($('#lc'));
+}
 
 /* ---------- projects ---------- */
 const F = window.FLAGSHIPS, FT = window.FEATURED, AR = window.ARCHIVE;

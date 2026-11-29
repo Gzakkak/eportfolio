@@ -756,3 +756,12 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 
 /* lifecycle panel: one-line automation note only */
 .lcpanel{min-height:0}.lcpanel dl{grid-template-columns:1fr}
+
+/* Axos section without the lifecycle: text left, photo right */
+.nowin{grid-template-columns:1fr}
+.now-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);column-gap:clamp(32px,5vw,72px);align-items:start}
+.now-copy>*{grid-column:1}
+.now-copy>.now-photo{grid-column:2;grid-row:1 / span 8;margin:0}
+.now-copy>.now-photo{aspect-ratio:3/4}
+.now-copy>.now-photo img{object-position:28% 62%}
+@media (max-width:860px){.now-copy{grid-template-columns:1fr}.now-copy>.now-photo{grid-column:1;grid-row:auto;margin-top:24px;max-width:420px}}
