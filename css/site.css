@@ -1,10 +1,4 @@
-/* =========================================================
-   George Zakkak · site styles
-   VOICE   confident, precise, quietly technical
-   IDEA    many threads (banking, operations, analytics, product) converging into one practice
-   COLOUR  Kelley-adjacent deep blue as the field, signal orange as the single accent
-   TYPE    Sora for display, Inter for reading
-   ========================================================= */
+/* Site styles */
 
 /* ---------- tokens ---------- */
 :root{color-scheme:light dark;
@@ -790,3 +784,20 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 /* Safari: size the Axos photo from the image itself, not from a % height inside an aspect-ratio grid item */
 .now-copy>.now-photo{aspect-ratio:auto;height:auto}
 .now-copy>.now-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:28% 62%}
+/* Axos section photo: zoomed in on George and the full "axos" sign */
+.now-copy>.now-photo{overflow:hidden}
+.now-copy>.now-photo img{transform:scale(1.6);transform-origin:35% 88%}
+
+/* Journey now comes before Work: keep the alternating section backgrounds */
+.journey-s{background:var(--soft)}
+.work{background:var(--bg)}
+
+
+/* logo strip: brighter, more colorful */
+.logostrip .lsi img{opacity:1;filter:saturate(1.35) brightness(1.12)}
+.logostrip .lsi img{height:34px}.logostrip .lsi.sq img{height:46px}
+.logostrip img[src*="logo-iu"]{filter:saturate(1.4) brightness(1.25) drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 6px rgba(255,255,255,.25))}
+.logostrip .lsi:hover img{transform:translateY(-2px) scale(1.06)}
+@media(max-width:760px){.logostrip .lsi img{height:26px}.logostrip .lsi.sq img{height:36px}}
+@media(max-width:560px){.logostrip .lsi img{height:20px}.logostrip .lsi.sq img{height:30px}}
+.logostrip img[src*="sdsu"]{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}

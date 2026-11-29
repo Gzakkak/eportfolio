@@ -24,7 +24,7 @@ $('#logoRow').innerHTML = ['Axos Bank', 'Amazon', 'Wells Fargo', 'Indiana Univer
 const IM = window.IMPACT;
 $('#kpis').innerHTML = IM.map((m, i) => `<button type="button" class="kpi" data-i="${i}" aria-pressed="${i === 0}">
   <span class="kv" data-v="${m.v}" data-suf="${m.suf}">${m.v}${m.suf}</span><span class="kl">${esc(m.label)}</span>
-  ${m.ba ? `<span class="kba">${m.ba[0]} → ${m.ba[1]}${m.ba[2]}</span>` : ''}<span class="kt">${m.kind} · measured</span></button>`).join('');
+  ${m.ba ? `<span class="kba">${m.ba[0]} → ${m.ba[1]}${m.ba[2]}</span>` : ''}<span class="kt">${m.kind}</span></button>`).join('');
 const baBars = m => !m.ba ? '' : `<div class="ro-ba" aria-hidden="true"><span>Before</span><i style="--w:100%"></i><b>${m.ba[0]}${m.ba[2]}</b><span>After</span><i class="a" style="--w:${(m.ba[1] / m.ba[0] * 100).toFixed(1)}%"></i><b>${m.ba[1]}${m.ba[2]}</b></div>`;
 const readout = i => { const m = IM[i]; $('#readout').innerHTML = `<p><b>${m.v}${m.suf} ${esc(m.label)}</b><span class="src">${esc(m.src)}</span></p><p>${esc(m.note)}</p>${baBars(m)}`;
   $$('#kpis .kpi').forEach(b => b.setAttribute('aria-pressed', b.dataset.i == i)); };
@@ -101,8 +101,7 @@ const fill = p => {
   $('#pmClose').onclick = close;
   if ($('#pmPrev')) { $('#pmPrev').onclick = () => go(-1); $('#pmNext').onclick = () => go(1); }
   if (p.init) p.init();
-  gloss($('#pmIn'));
-};
+  };
 const go = d => { idx = (idx + d + list.length) % list.length; fill(list[idx]); $('#pmClose').focus(); };
 const open = (items, i) => { list = items; idx = i; lastFocus = document.activeElement; fill(list[idx]);
   try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
@@ -134,8 +133,7 @@ const jDraw = k => { jI = k; const x = X[k];
    ${x.photo ? `<figure class="jd-photo"><img src="${x.photo[0]}" alt="${esc(x.photo[1])}" loading="lazy"></figure>` : ''}
    <div class="jd-head"><span class="jd-logo" style="--dbg:${x.color}">${logoImg(x.co)}</span>
     <div><p class="jd-when">${esc(x.when)}${x.where ? ' · ' + esc(x.where) : ''}${x.current ? ' <span class="badge b-now">Current</span>' : ''}</p>
-    <h3>${esc(x.role)}</h3><p class="jd-co">${esc(x.co)}${x.team ? ' · ' + esc(x.team) : ''}</p></div>
-    <span class="jd-thread">${esc(x.thread)} thread</span></div>
+    <h3>${esc(x.role)}</h3><p class="jd-co">${esc(x.co)}${x.team ? ' · ' + esc(x.team) : ''}</p></div></div>
    <p class="jd-sum">${esc(x.summary)}</p>
    <ul class="ticks">${x.pts.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
    <div class="jd-foot"><div><span class="jd-l">Skills developed</span><div class="tags">${x.skills.map(s => `<span>${esc(s)}</span>`).join('')}</div></div>
@@ -155,7 +153,7 @@ const mb = $('#menuBtn'), ln = $('#links');
 mb.addEventListener('click', () => { const o = ln.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
 $$('a', ln).forEach(a => a.addEventListener('click', () => { ln.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ln.classList.contains('open')) { ln.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.focus(); } });
-const secs = ['impact', 'now', 'work', 'journey', 'skills', 'education', 'about'].map(id => document.getElementById(id));
+const secs = ['impact', 'now', 'journey', 'work', 'skills', 'education', 'about'].map(id => document.getElementById(id));
 const navA = $$('#links a');
 let ticking = false;
 const onScroll = () => { ticking = false; const h = document.documentElement, sc = h.scrollTop, max = h.scrollHeight - h.clientHeight;
@@ -194,7 +192,7 @@ document.addEventListener('pointermove', e => { const c = e.target.closest && e.
   const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
 
 /* ---------- floating section jump: desktop rail + mobile bar ---------- */
-const FJ = [['top', 'Top'], ['impact', 'Impact'], ['now', 'Axos'], ['work', 'Work'], ['journey', 'Journey'], ['skills', 'Skills'], ['education', 'Education'], ['about', 'About'], ['contact', 'Contact']];
+const FJ = [['top', 'Top'], ['impact', 'Impact'], ['now', 'Axos'], ['journey', 'Journey'], ['work', 'Work'], ['skills', 'Skills'], ['education', 'Education'], ['about', 'About'], ['contact', 'Contact']];
 const fjEls = FJ.map(([id]) => document.getElementById(id));
 document.body.insertAdjacentHTML('beforeend',
   `<nav class="fj-rail" id="fjRail" aria-label="Jump to section"><ol>${FJ.map(([id, l]) => `<li><a href="#${id}" data-fj="${id}" aria-label="${l}"><i></i><span>${l}</span></a></li>`).join('')}</ol></nav>
@@ -263,7 +261,6 @@ document.addEventListener('focusin', e => { const a = e.target.closest && e.targ
 document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('abbr.gl')) tipHide(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tip.hidden) { tipHide(); } });
 addEventListener('scroll', tipHide, { passive: true });
-gloss($('#main'));
 
 /* ---------- theme toggle (remembers the choice; follows the system until used) ---------- */
 const root = document.documentElement, tb = $('#themeBtn'), mq = matchMedia('(prefers-color-scheme: dark)');

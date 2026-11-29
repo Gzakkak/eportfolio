@@ -1,11 +1,9 @@
-# George Zakkak · www.georgezakkak.com
+# georgezakkak.com
 
-Static site, no build step. Netlify publishes this folder as-is.
+Personal portfolio site. Plain HTML, CSS and JavaScript, no build step; deployed on Netlify from this repo.
 
-Before uploading, these 4 photos must be in img/ (exact names):
-- axos.jpg (Axos logo wall)
-- life-ops.jpg (hi-vis vest, operations site)
-- amazon-lobby.jpg (Amazon lobby, badge + coffee)
-- amazon-spheres.jpg (The Spheres, Seattle)
-
-Résumé: js/data.js → SITE.resume ('resume.html' now; set to '' to hide the buttons).
+- `index.html`: page content
+- `css/`: styles
+- `js/data.js`: experience and impact data
+- `js/projects.js`: case studies and projects
+- `img/`: images

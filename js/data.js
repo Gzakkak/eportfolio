@@ -1,7 +1,4 @@
-/* George Zakkak — site content.
-   Every figure here comes from George's own materials. Keep the "s" (status) field honest:
-   res = measured professional result · tgt = target / proposal, not measured · cw = academic coursework result
-*/
+/* Site content */
 window.SITE = {
   email: 'gyzakkak@gmail.com',
   linkedin: 'https://www.linkedin.com/in/george-zakkak/',
@@ -23,9 +20,9 @@ window.EXPERIENCE = [
     when: 'Oct 2026 – present', where: 'San Diego', current: true, color: '#1e3860', logoVariant: 'dk',
     thread: 'Product',
     summary: 'Automation and systems analysis for commercial lending technology.',
-    pts: ['Opportunity assessment and workflow orchestration across the commercial lending lifecycle.',
+    pts: ['Opportunity assessment and workflow design across the commercial lending lifecycle.',
           'Requirements engineering, process modeling and UAT for lending platform changes.'],
-    skills: ['Requirements engineering', 'Process modeling', 'Workflow orchestration', 'UAT'],
+    skills: ['Requirements engineering', 'Process modeling', 'Workflow design', 'UAT'],
     projects: [], link: '#now',
     photo: ['img/axos.jpg', 'George in front of the Axos Bank logo wall'] },
   { id: 'amzn-bom', co: 'Amazon', role: 'Business Operations Manager', team: 'Inventory Control & Quality Assurance',

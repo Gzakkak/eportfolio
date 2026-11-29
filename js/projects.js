@@ -14,7 +14,7 @@ Object.assign(G, {
       ${[0, 25, 50, 75, 100].map(v => `<line x1="${pad}" x2="${W - pad}" y1="${y(v)}" y2="${y(v)}" class="tg-grid"/>`).join('')}
       <path d="${area}" fill="url(#tga)"/><path d="${d}" class="tg-line"/>
       ${pts.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="6" class="tg-dot"/><text x="${x(i)}" y="${y(v) - 14}" text-anchor="middle" class="tg-val">${v}</text><text x="${x(i)}" y="${H - 12}" text-anchor="middle" class="tg-lab">${['Starting rate', 'After round 1', 'After round 2'][i]}</text>`).join('')}
-    </svg><figcaption>Defect rate in basis points (lower is better). Three documented observations; −67.4% overall.</figcaption></figure>`;
+    </svg><figcaption>Defect rate in basis points (lower is better): −67.4% overall.</figcaption></figure>`;
   },
   // conceptual diagram for the confidential AI workflow app
   concept: () => `<figure class="gconcept"><div class="cc-row">
@@ -23,7 +23,7 @@ Object.assign(G, {
       <div class="cc-col"><span class="cc-h">One app</span><span class="cc-b solid">Automated workflow tracking</span><span class="cc-b solid">Consolidated reporting</span><span class="cc-b solid">Performance monitoring</span><span class="cc-b solid ai">AI-assisted workflows</span></div>
       <div class="cc-arrow" aria-hidden="true"></div>
       <div class="cc-col"><span class="cc-h">Outcome</span><span class="cc-big">22%</span><span class="cc-s">improvement in operational efficiency</span></div>
-    </div><figcaption>Conceptual diagram. No internal screens, systems or data are shown.</figcaption></figure>`
+    </div></figure>`
 });
 
 window.FLAGSHIPS = [
@@ -47,7 +47,7 @@ window.FLAGSHIPS = [
     objective: 'Cut cycle time, make the work consistent shift to shift, and get defect rates back down and keep them there.',
     role: 'As an intern, I analyzed the workflow, presented the redesign and worked with frontline teams on standard work. As a Business Operations Manager in ICQA, I monitored quality KPIs, ran root-cause analysis and helped drive corrective actions.',
     approach: ['Mapped the dispatch process end to end with frontline teams', 'Found bottlenecks and redundant movement, then reassigned resources', 'Standardized workstations, the dispatch hub layout, safety labels and visual instructions (5S)', 'Monitored quality KPIs and traced defects to process inconsistencies', 'Developed corrective actions and standardized the workflow behind them'],
-    results: [['31%', 'shorter average cycle time (1.48 → 1.02 hrs)', 'Measured · internship'], ['−57.1%', 'defect rate, 85.6 → 36.7 bps', 'Measured · first round'], ['−24.0%', 'defect rate, 36.7 → 27.9 bps', 'Measured · second round'], ['−18.6%', 'DEA metric, 55.8 → 45.4 bps, week over week', 'Measured']],
+    results: [['31%', 'shorter average cycle time (1.48 → 1.02 hrs)'], ['−57.1%', 'defect rate, 85.6 → 36.7 bps'], ['−24.0%', 'defect rate, 36.7 → 27.9 bps'], ['−18.6%', 'DEA metric, 55.8 → 45.4 bps, week over week']],
     limits: 'The percentages are reported results. Internal definitions of the quality metrics and site data are not shown.',
     k: ['Process mapping', 'Root-cause analysis', '5S / standard work', 'KPI reporting', 'Cross-functional leadership'],
     g: () => G.trend() + G.bars([['Average cycle time', 88.8, 61.2]], 100, 'min') +

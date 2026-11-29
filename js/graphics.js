@@ -22,15 +22,15 @@ const G={
  map:()=>{const X=lon=>(lon+125)/55*100,Y=lat=>(50-lat)/25*100;const pts=[['Warehouse 1',38.16,-84.03,'Central Kentucky','r'],['Warehouse 2',35.23,-117.50,'Mojave Desert, CA','l']];
    return `<div class="gmap"><div class="grid-bg"></div>${pts.map(([n,la,lo,pl,sd])=>`<div class="pin ${sd}" style="left:${X(lo)}%;top:${Y(la)}%"><i></i><div class="pl"><b>${n}</b>${la}°, ${lo}°<br><span>${pl}</span></div></div>`).join('')}
    <span class="ax ax1">125°W</span><span class="ax ax2">70°W</span></div><div class="dotcap">Optimized locations from the SciPy solve. Objective value ≈ 1,803.68</div>`},
- scen:()=>`<div class="gscen">${[['Low demand',45],['Base case',65],['High demand',90]].map(([l,h])=>`<div class="sc"><div class="scb" style="--h:${h}%"></div><span>${l}</span></div>`).join('')}</div><div class="dotcap">Illustration of the scenario comparison, not model output</div>`,
+ scen:()=>`<div class="gscen">${[['Low demand',45],['Base case',65],['High demand',90]].map(([l,h])=>`<div class="sc"><div class="scb" style="--h:${h}%"></div><span>${l}</span></div>`).join('')}</div>`,
 };
 
 // ---------- project data ----------
 Object.assign(G,{
- img:(src,cap)=>`<figure class="gimg"><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${cap}" loading="lazy"></a><figcaption>${cap} · tap to enlarge</figcaption></figure>`,
+ img:(src,cap)=>`<figure class="gimg"><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${cap}" loading="lazy"></a><figcaption>${cap}</figcaption></figure>`,
  video:(src,poster,cap)=>`<figure class="gvid"><video src="${src}" poster="${poster}" controls playsinline preload="none"></video><figcaption>${cap}</figcaption></figure>`,
  probs:()=>`<div class="gprob"><div class="ptabs" role="group" aria-label="Bracket format">${['A','B','C'].map((k,i)=>`<button type="button" data-s="${k}" aria-pressed="${i===0}">Format ${k}</button>`).join('')}</div><div id="probBars"></div><div class="dotcap">Share of 500 simulated playoffs won by each team. Seed in brackets.</div></div>`,
- mcrun:()=>`<div class="gmc"><div class="mcstats"><div><b id="mcEP">$1.28</b><span>expected profit per unit</span></div><div><b id="mcPL">23.29%</b><span>chance of losing money</span></div></div><div class="mchist" id="mcHist" aria-label="Distribution of simulated profit"></div><div class="mcaxis"><span>−$8</span><span>$0 break-even</span><span>$8</span></div><div class="mcctl"><button type="button" id="mcRun">Run 100,000 trials again</button><span id="mcNote">Numbers above are from my notebook (seed 42). Press run to simulate live in your browser.</span></div></div>`,
+ mcrun:()=>`<div class="gmc"><div class="mcstats"><div><b id="mcEP">$1.28</b><span>expected profit per unit</span></div><div><b id="mcPL">23.29%</b><span>chance of losing money</span></div></div><div class="mchist" id="mcHist" aria-label="Distribution of simulated profit"></div><div class="mcaxis"><span>−$8</span><span>$0 break-even</span><span>$8</span></div><div class="mcctl"><button type="button" id="mcRun">Run 100,000 trials again</button><span id="mcNote">From my notebook. Press run to simulate it live.</span></div></div>`,
  donut:rows=>{let a=0;const cols=['#1d5fd6','#8fc2ff','#ff6b4a','#f3b33d'];const segs=rows.map(([l,p],i)=>{const s=`${cols[i]} ${a}% ${a+p}%`;a+=p;return s}).join(',');
    return `<div class="gdonut"><div class="donut" style="background:conic-gradient(${segs})"><div><b>7.76%</b><span>expected return</span></div></div><div class="dleg">${rows.map(([l,p],i)=>`<div><i style="background:${cols[i]}"></i>${l}<b>${p.toFixed(1)}%</b></div>`).join('')}<div class="dotcap">Risk capped at 10% standard deviation. Corporate bonds and U.S. stocks got 0%.</div></div></div>`}
 });
@@ -46,7 +46,7 @@ const simProfit=n=>{const out=new Float64Array(n);for(let k=0;k<n;k++){const u1=
   const u=Math.random(),F=(4-3)/(6-3);const c4=u<F?3+Math.sqrt(u*3*1):6-Math.sqrt((1-u)*3*2);const c5=Math.random()<.7?5:3;out[k]=22-(c1+c2+c3+c4+c5)}return out};
 const initMC=()=>{histFrom(simProfit(40000));$('#mcRun').onclick=()=>{const p=simProfit(100000);let s=0,l=0;p.forEach(x=>{s+=x;if(x<0)l++});
   $('#mcEP').textContent='$'+(s/p.length).toFixed(2);$('#mcPL').textContent=(l/p.length*100).toFixed(2)+'%';histFrom(p);
-  $('#mcNote').textContent='Live run in your browser. Results move a little each time; my seeded notebook gave $1.28 and 23.29%.'}};
+  $('#mcNote').textContent='Live run. Results vary slightly each time.'}};
 
 
 window.G=G;window.initProbs=initProbs;window.initMC=initMC;
