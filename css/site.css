@@ -781,3 +781,4 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 .thr path{stroke-dasharray:1;stroke-dashoffset:1}
 .threads{overflow:visible}
 @media (prefers-reduced-motion:reduce){.thr path{stroke-dashoffset:0}}
+.merge{display:none}

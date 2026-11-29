@@ -287,11 +287,11 @@ setTimeout(() => $$('.portrait,.p-photo img').forEach(i => i.classList.add('ok')
   paths.forEach(p => p.setAttribute('pathLength', '1'));
   const draw = () => { const pr = pic.getBoundingClientRect(), ir = img.getBoundingClientRect(); const W = pr.width, H = pr.height; if (!W || !H || !ir.width) return;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
-    const tx = ir.left - pr.left + ir.width * .1, ty = ir.top - pr.top + ir.height * .42, x0 = 14;
+    const tx = ir.left - pr.left + ir.width * .5, ty = ir.top - pr.top + ir.height * .58, x0 = 14;
     ys.forEach((f, i) => { const y = Math.max(20, Math.min(H - 20, f * H)); const span = Math.max(60, tx - x0);
-      paths[i].setAttribute('d', `M${x0} ${y} C ${x0 + span * .55} ${y}, ${tx - span * .35} ${ty + (y - ty) * .06}, ${tx} ${ty}`);
+      paths[i].setAttribute('d', `M${tx} ${ty} C ${tx - span * .45} ${ty + (y - ty) * .15}, ${x0 + span * .5} ${y}, ${x0 + 40} ${y}`);
       if (labels[i]) labels[i].setAttribute('transform', `translate(0 ${y})`); });
-    rings.forEach(c => { c.setAttribute('cx', tx); c.setAttribute('cy', ty + 38); });
+    rings.forEach(c => { c.setAttribute('cx', tx); c.setAttribute('cy', ty); });
     if (merge) { merge.setAttribute('cx', tx); merge.setAttribute('cy', ty); merge.style.transformOrigin = `${tx}px ${ty}px`; } };
   const go = () => requestAnimationFrame(draw);
   if (img.complete) go(); else img.addEventListener('load', go);

@@ -23,7 +23,9 @@
 .jd.has-photo{grid-template-columns:minmax(0,1fr) 290px}
 .jd-photo{overflow:hidden;border-radius:14px;box-shadow:0 10px 30px rgba(10,20,40,.18)}
 .jd-photo img{box-shadow:none}
-.jd-photo img[src$="axos.jpg"]{transform:scale(1.5);transform-origin:18% 74%}
-@media (max-width:760px){.jd-photo img{max-height:420px}.jd-photo img[src$="axos.jpg"]{transform:scale(1.4)}}
+.jd-photo img[src$="axos.jpg"]{transform:scale(1.2);transform-origin:30% 70%}
+@media (max-width:760px){.jd-photo img{max-height:420px}.jd-photo img[src$="axos.jpg"]{transform:scale(1.15)}}
 
-.about-sd img{box-shadow:0 18px 40px -20px rgba(10,20,50,.45)}
+.about-sd img{aspect-ratio:auto;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 18px 28px rgba(10,20,50,.28))}
+@media (max-width:760px){.about-sd{max-width:360px}.about-sd img{max-height:none}}
+.jd-photo img[src$="moe-team.jpg"]{aspect-ratio:auto}
