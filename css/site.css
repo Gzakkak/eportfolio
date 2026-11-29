@@ -753,3 +753,6 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 /* short landscape phones: don't force a full-height hero */
 @media (max-height:500px) and (orientation:landscape){.hero-in{min-height:0}.hero-pic{min-height:320px}}
 @media (max-width:480px){.hero-pic{min-height:340px}}
+
+/* lifecycle panel: one-line automation note only */
+.lcpanel{min-height:0}.lcpanel dl{grid-template-columns:1fr}

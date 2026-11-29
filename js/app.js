@@ -40,7 +40,7 @@ const lcDraw = i => { lcI = i;
   const s = LC[i];
   $('#lcPanel').setAttribute('aria-labelledby', 'lct' + i);
   $('#lcPanel').innerHTML = `<div class="fade"><p class="lcstep">Stage ${i + 1} of ${LC.length}</p><h3>${esc(s.t)}</h3><p>${esc(s.what)}</p>
-    <dl><div><dt>Business objective</dt><dd>${esc(s.goal)}</dd></div><div><dt>Technology considerations</dt><dd>${esc(s.tech)}</dd></div><div class="lcauto"><dt>Where automation helps</dt><dd>${esc(s.auto)}</dd></div></dl></div>`; };
+    <dl><div class="lcauto"><dt>Where automation helps</dt><dd>${esc(s.auto)}</dd></div></dl></div>`; };
 const lcSetPaused = p => { lcPaused = p; const b = $('#lcPlay'); b.setAttribute('aria-pressed', p); b.classList.toggle('paused', p); $('.tx', b).textContent = p ? 'Play' : 'Pause'; lcSchedule(); };
 const lcSchedule = () => { clearInterval(lcTimer); lcTimer = null; if (!lcPaused && lcInView) lcTimer = setInterval(() => lcDraw((lcI + 1) % LC.length), 6500); };
 lcDraw(0); lcSetPaused(lcPaused);
