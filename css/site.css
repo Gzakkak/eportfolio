@@ -888,3 +888,29 @@ kbd{font:600 12px var(--f-b);border:1px solid var(--line);border-bottom-width:2p
 }
 @media print{.fj-fan{display:none!important}}
 @media (prefers-reduced-motion:reduce){.fj-fan li,.fj-arc{transition:none}}
+
+/* ---------- impact: charts animate in ---------- */
+.rv .tg-line{stroke-dasharray:1;stroke-dashoffset:1}
+.rv .tg-area{opacity:0}
+.rv .tg-pt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4)}
+.rv.in .tg-line{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .2s}
+.rv.in .tg-area{opacity:1;transition:opacity .8s 1.1s}
+.rv.in .tg-pt{opacity:1;transform:none;transition:opacity .3s calc(.25s + var(--i) * .55s),transform .45s cubic-bezier(.3,1.6,.5,1) calc(.25s + var(--i) * .55s)}
+.rv .cyc-bar i{transform-origin:0 50%;transform:scaleX(0)}
+.rv.in .cyc-bar i{transform:none;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.rv.in .cyc-row:nth-child(2) .cyc-bar i{transition-delay:.45s}
+.rv .cyc-note strong{display:inline-block}
+.rv.in .cyc-note strong{animation:popIn .5s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+
+/* ---------- journey: scroll-driven line and stops ---------- */
+.js .jrail.scrub .jline i{transform:scaleX(var(--p,0));transition:transform .15s linear}
+.jrail.scrub .jn .dot{transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .4s,filter .4s,box-shadow .3s}
+.jrail.scrub .jn:not(.lit) .dot{opacity:.4;filter:grayscale(1);transform:scale(.86)}
+.jrail.scrub .jn:not(.lit) b,.jrail.scrub .jn:not(.lit) .rl,.jrail.scrub .jn:not(.lit) .yr{opacity:.45}
+.jrail.scrub .jn b,.jrail.scrub .jn .rl,.jrail.scrub .jn .yr{transition:opacity .4s}
+.jn .dot{position:relative}
+.jn.ping .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--accent);animation:jPing .9s ease-out forwards;pointer-events:none}
+@keyframes jPing{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+@media (max-width:760px){.js .jrail.scrub .jline i{transform:scaleY(var(--p,0))}}
+@media (prefers-reduced-motion:reduce){.rv .tg-line{stroke-dashoffset:0}.rv .tg-area,.rv .tg-pt{opacity:1;transform:none}.rv .cyc-bar i{transform:none}}

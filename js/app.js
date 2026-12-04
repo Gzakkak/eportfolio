@@ -177,12 +177,27 @@ copyBtn.addEventListener('click', async () => { const m = $('#copyMsg'); let ok 
 /* ---------- reveal on scroll + KPI count-up (content is visible without JS / with reduced motion) ---------- */
 const countUp = el => { const end = +el.dataset.v, suf = el.dataset.suf; if (reduce || !end) return; const t0 = performance.now(), D = 1100;
   const tick = t => { const k = Math.min(1, (t - t0) / D); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+/* count up the number inside a text like "1.48 hrs" or "−31%", keeping its format */
+const countText = el => { const m = el.textContent.match(/^([^\d]*)([\d.]+)(.*)$/); if (!m || reduce) return; const [, pre, num, suf] = m, end = +num, dp = (num.split('.')[1] || '').length, t0 = performance.now(), D = 1000;
+  const tick = t => { const k = Math.min(1, (t - t0) / D); el.textContent = pre + (end * (1 - Math.pow(1 - k, 3))).toFixed(dp) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
 const revealSel = '.sechead,.kpi,.panel,.howstrip,.flag,.fcard,.degree,.certs,.now-copy,.lc,.glance,.jrail,.sx,.about-body';
 if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target; el.classList.add('in');
-    if (el.classList.contains('kpi')) countUp($('.kv', el)); if (el.classList.contains('jrail')) el.classList.add('drawn'); io.unobserve(el); }), { threshold: .1, rootMargin: '0px 0px -30px 0px' });
+    if (el.classList.contains('kpi')) countUp($('.kv', el)); if (el.classList.contains('jrail')) el.classList.add('drawn');
+    if (el.classList.contains('p-cycle')) $$('.cyc-row b,.cyc-note strong', el).forEach((b, i) => setTimeout(() => countText(b), 250 + i * 120)); io.unobserve(el); }), { threshold: .1, rootMargin: '0px 0px -30px 0px' });
   $$(revealSel).forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', (i % 5) * 70 + 'ms'); io.observe(el); });
 } else { $$('.jrail').forEach(el => el.classList.add('drawn')); }
+/* journey: the line fills as you scroll and each stop lights up when the line reaches it */
+(() => { const rail = $('#jrail'); if (!rail) return; const stops = $$('.jn', rail), n = stops.length;
+  if (reduce) { rail.style.setProperty('--p', 1); stops.forEach(s => s.classList.add('lit')); return; }
+  rail.classList.add('scrub');
+  const upd = () => { const r = rail.getBoundingClientRect(), vh = innerHeight, mob = innerWidth <= 760;
+    const a = mob ? vh * .78 : vh * .88, b = mob ? vh * .45 - r.height * .55 : vh * .40;
+    const p = Math.min(1, Math.max(0, (a - r.top) / (a - b))); rail.style.setProperty('--p', p.toFixed(3));
+    stops.forEach((s, k) => { const on = p >= (n > 1 ? k / (n - 1) : 0) - .001; if (on && !s.classList.contains('lit')) s.classList.add('lit', 'ping'); else if (!on) s.classList.remove('lit'); }); };
+  let tk = false; addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; upd(); }); } }, { passive: true }); addEventListener('resize', upd); upd();
+  stops.forEach(s => s.addEventListener('animationend', () => s.classList.remove('ping')));
+})();
 // safety net: never leave content hidden (e.g. print, or an observer that never fires)
 addEventListener('beforeprint', () => $$('.rv').forEach(el => el.classList.add('in')));
 setTimeout(() => $$('.rv').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }), 2500);

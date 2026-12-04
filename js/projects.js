@@ -12,8 +12,8 @@ Object.assign(G, {
     return `<figure class="gtrend"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Defect rate: 85.6, then 36.7, then 27.9 basis points">
       <defs><linearGradient id="tga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b4a" stop-opacity=".28"/><stop offset="1" stop-color="#ff6b4a" stop-opacity="0"/></linearGradient></defs>
       ${[0, 25, 50, 75, 100].map(v => `<line x1="${pad}" x2="${W - pad}" y1="${y(v)}" y2="${y(v)}" class="tg-grid"/>`).join('')}
-      <path d="${area}" fill="url(#tga)"/><path d="${d}" class="tg-line"/>
-      ${pts.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="6" class="tg-dot"/><text x="${x(i)}" y="${y(v) - 14}" text-anchor="middle" class="tg-val">${v}</text><text x="${x(i)}" y="${H - 12}" text-anchor="middle" class="tg-lab">${['Starting rate', 'After round 1', 'After round 2'][i]}</text>`).join('')}
+      <path d="${area}" fill="url(#tga)" class="tg-area"/><path d="${d}" class="tg-line" pathLength="1"/>
+      ${pts.map((v, i) => `<g class="tg-pt" style="--i:${i}"><circle cx="${x(i)}" cy="${y(v)}" r="6" class="tg-dot"/><text x="${x(i)}" y="${y(v) - 14}" text-anchor="middle" class="tg-val">${v}</text></g><text x="${x(i)}" y="${H - 12}" text-anchor="middle" class="tg-lab">${['Starting rate', 'After round 1', 'After round 2'][i]}</text>`).join('')}
     </svg><figcaption>Defect rate in basis points (lower is better): −67.4% overall.</figcaption></figure>`;
   },
   // conceptual diagram for the confidential AI workflow app
