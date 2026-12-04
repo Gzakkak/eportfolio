@@ -2,7 +2,7 @@
 window.SITE = {
   email: 'gyzakkak@gmail.com',
   linkedin: 'https://www.linkedin.com/in/george-zakkak/',
-  resume: '' // résumé temporarily disabled; set back to 'resume.html' (or the PDF path) to show the buttons again
+  resume: '' // résumé buttons show but are inactive; set to 'resume.html' (or the PDF path) and drop aria-disabled in index.html to turn them back on
 };
 
 window.LOGOS = {

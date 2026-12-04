@@ -41,5 +41,6 @@
 @media (max-width:560px){.pups figure{width:128px}}
 @media (prefers-reduced-motion:reduce){.pups figure{transition:none}}
 
-/* while the résumé buttons are hidden, let the remaining hero button fill the row on phones */
-@media (max-width:560px){.hero .cta:not(:has([data-resume]:not([hidden]))) .btn:not(.primary){grid-column:1 / -1}}
+/* résumé buttons shown but inactive until the new résumé is ready */
+a[data-resume][aria-disabled=true]{opacity:.45;cursor:not-allowed;filter:grayscale(1)}
+a[data-resume][aria-disabled=true]:hover,a[data-resume][aria-disabled=true]:active{transform:none;box-shadow:none;background:transparent}
