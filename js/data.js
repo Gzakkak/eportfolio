@@ -2,7 +2,7 @@
 window.SITE = {
   email: 'gyzakkak@gmail.com',
   linkedin: 'https://www.linkedin.com/in/george-zakkak/',
-  resume: 'resume.html' // placeholder résumé page; swap this path when the finished résumé is ready
+  resume: '' // résumé temporarily disabled; set back to 'resume.html' (or the PDF path) to show the buttons again
 };
 
 window.LOGOS = {

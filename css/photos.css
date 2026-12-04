@@ -40,3 +40,6 @@
 .pups figcaption{color:#2a2a2a;text-align:center;padding:9px 0 11px;font:600 1.15rem/1 "Bradley Hand","Segoe Print","Marker Felt","Chalkboard SE",cursive}
 @media (max-width:560px){.pups figure{width:128px}}
 @media (prefers-reduced-motion:reduce){.pups figure{transition:none}}
+
+/* while the résumé buttons are hidden, let the remaining hero button fill the row on phones */
+@media (max-width:560px){.hero .cta:not(:has([data-resume]:not([hidden]))) .btn:not(.primary){grid-column:1 / -1}}
